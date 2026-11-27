@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Копилка</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- Шаг 1: вход через Google -->
+<main class="gate" id="s-auth" hidden>
+  <section class="panel">
+    <div class="art">
+      <i class="shape s1"></i><i class="shape s2"></i><i class="shape s3"></i>
+      <div class="mark">🐷</div>
+      <h1 data-i="title"></h1>
+      <ul><li><span>🎯</span><b data-i="f1"></b></li><li><span>💱</span><b data-i="f2"></b></li><li><span>👤</span><b data-i="f3"></b></li></ul>
+    </div>
+    <div class="side">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский">RU</button><button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="uk" aria-label="Українська">UA</button><button type="button" data-lang="es" aria-label="Español">ES</button></div>
+      <div class="body">
+        <h2 data-i="welcome"></h2>
+        <p data-i="lead"></p>
+        <div class="gbox" id="gbox"></div>
+        <p class="note" id="gmsg" role="status"></p>
+        <p class="small" data-i="privacy"></p>
+      </div>
+      <div class="sw"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Шаг 2: никнейм и юзернейм -->
+<main class="gate" id="s-profile" hidden>
+  <section class="panel narrow">
+    <div class="side">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский">RU</button><button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="uk" aria-label="Українська">UA</button><button type="button" data-lang="es" aria-label="Español">ES</button></div>
+      <form class="body" id="pform" novalidate>
+        <div class="steps" id="psteps" aria-hidden="true"><i></i><i></i></div>
+        <span class="small" id="pstep" data-i="step"></span>
+        <h2 id="ptitle" data-i="ptitle"></h2>
+        <p data-i="plead"></p>
+        <div class="avedit">
+          <button type="button" class="avbtn" data-act="avpick" aria-label="Upload photo"><span id="avprev"></span><i class="cam" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></i></button>
+          <div class="avtxt"><div class="avrow"><button type="button" class="btn tonal" data-act="avpick" data-i="avUpload"></button><button type="button" class="btn text" id="avdel" data-act="avdel" data-i="avRemove" hidden></button></div><span class="small" data-i="avHint"></span></div>
+          <input type="file" id="avfile" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <div class="chipacc" id="pacc"></div>
+        <div class="field" id="f-pn">
+          <div class="f"><input id="pn" placeholder=" " maxlength="30" autocomplete="nickname" aria-describedby="h-pn"><label for="pn" data-i="nick"></label></div>
+          <div class="help"><span id="h-pn"></span><span id="cnt"></span></div>
+        </div>
+        <div class="field" id="f-pu">
+          <div class="f up pre"><span aria-hidden="true">@</span><input id="pu" placeholder=" " maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="h-pu"><label for="pu" data-i="user"></label></div>
+          <div class="help"><span id="h-pu"></span></div>
+        </div>
+        <div class="pact"><button type="button" class="btn text" id="pother" data-act="out" data-i="other"></button><button type="button" class="btn text" id="pcancel" data-act="cancel" data-i="cancel" hidden></button><button type="submit" class="btn" data-i="cont"></button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Копилка: открывается только после входа и заполнения профиля -->
+<div id="s-app" hidden>
+<div class="wrap">
+<header><div class="logo"><span class="lg">🐷</span><h1 data-i="title"></h1></div>
+<div class="tools"><div class="acc" id="acc"></div><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский">RU</button><button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="uk" aria-label="Українська">UA</button><button type="button" data-lang="es" aria-label="Español">ES</button></div>
+<div class="sw"></div></div></header>
+<div class="chips" id="chips"></div>
+
+<section class="hero">
+<div><div class="lab" data-i="saved"></div><div id="tot"></div><div class="lab" id="of"></div><span class="pill" id="pct"></span></div>
+<svg class="jar" viewBox="0 0 200 250" aria-hidden="true">
+<defs><clipPath id="cp"><path d="M50 60h100q16 0 16 16v120q0 30-30 30H64q-30 0-30-30V76q0-16 16-16z"/></clipPath></defs>
+<g id="coin"><circle cx="100" cy="14" r="15" fill="#f6b73c"/><circle cx="100" cy="14" r="9" fill="none" stroke="#c98a0d" stroke-width="3"/></g>
+<g clip-path="url(#cp)"><g id="wg" style="transform:translateY(226px)"><path id="wv" d="M-100 0q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V220H-100z" fill="var(--p)"/></g></g>
+<path d="M50 60h100q16 0 16 16v120q0 30-30 30H64q-30 0-30-30V76q0-16 16-16z" fill="var(--s)" fill-opacity=".25" stroke="var(--opc)" stroke-width="5"/>
+<rect x="40" y="36" width="120" height="24" rx="12" fill="var(--opc)"/></svg>
+</section>
+
+<section class="cv"><div class="cvh"><h2 data-i="cvt"></h2><button class="rs" id="rs" data-s="off" aria-label="Refresh rates"><i class="dot"></i><span id="rst"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/></svg></button></div><div class="cvrow"><div class="f"><input id="ca" type="number" inputmode="decimal" value="100" placeholder=" "><label for="ca" data-i="amount"></label></div><div class="f up"><select id="cf"></select><label for="cf" data-i="from"></label></div><button class="swap" id="sp" aria-label="⇄">⇄</button><div class="f up"><select id="ct"></select><label for="ct" data-i="to"></label></div></div><div class="cres"><div id="cr"></div><div class="sub" id="cn" style="color:inherit;opacity:.8"></div></div></section>
+<div class="hd"><h2 data-i="goals"></h2></div>
+<div class="grid first" id="list"></div>
+<p class="sub" data-i="rates"></p>
+</div>
+
+<button class="fab" id="fab"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg><span data-i="newGoal"></span></button>
+
+<dialog id="dg"><h3 data-i="newGoal"></h3>
+<div class="emo" id="emo"></div>
+<div class="f" id="fn"><input id="gn" placeholder=" " maxlength="40" autocomplete="off"><label for="gn" data-i="name"></label></div>
+<div class="f" id="ft"><input id="gt" type="number" min="1" inputmode="decimal" placeholder=" "><label for="gt" data-i="target"></label></div>
+<div class="f up"><select id="gc"></select><label for="gc" data-i="currency"></label></div>
+<div class="f up"><input id="gd" type="date"><label for="gd" data-i="deadline"></label></div>
+<div class="dact"><button class="btn text" data-close data-i="cancel"></button><button class="btn" id="gs" data-i="save"></button></div></dialog>
+
+<dialog id="dp"><div class="pv" id="pv"></div>
+<div class="dact"><button class="btn text" data-close data-i="close"></button><button class="btn" data-act="edit" data-i="edit"></button></div></dialog>
+
+<dialog id="dt"><h3 data-i="topup"></h3><p class="sub" id="tn" style="margin:-8px 0 14px"></p>
+<div class="f" id="fa"><input id="ta" type="number" min="1" inputmode="decimal" placeholder=" "><label for="ta" data-i="amount"></label></div>
+<div class="dact"><button class="btn text" data-close data-i="cancel"></button><button class="btn" id="ts" data-i="topup"></button></div></dialog>
+<div id="cel" role="dialog" aria-modal="true"><div class="cb"><div class="rings"><i></i><i></i><i></i><span>🏆</span></div><h3 data-i="won"></h3><p id="cet"></p><button class="btn" id="cok" data-i="yay"></button></div></div>
+</div>
+
+<canvas id="cvs" aria-hidden="true"></canvas>
+<div id="sb" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/core.js"></script>
+<script src="js/rates.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/goals.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/main.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</body>
+</html>

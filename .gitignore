@@ -1,0 +1,7 @@
+kopilka.db
+kopilka.db-wal
+kopilka.db-shm
+.secret_key
+.db_key
+backups/
+__pycache__/
